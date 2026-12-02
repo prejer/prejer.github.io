@@ -1,0 +1,65 @@
+// Mapa trików — dane. Dopisuj nowe wpisy na końcu tablic.
+// T: [id, dział, krótka nazwa, sygnał w treści, trik]
+// P: [id, nazwa zadania, źródło]
+// L: [trik, zadanie, jak się przebrał, nieskojarzony? 1/0]
+window.MAPA={updated:'2026-12-02',
+T:[
+['t1','Mechanika','Stała siła → przesuń zero','Na oscylator działa STAŁA siła (mg, stałe pole); wychylenia od równowagi','Stała siła tylko przesuwa środek drgań; licz od równowagi, mg znika z bilansu'],
+['t2','Mechanika','Czy dojedzie → energia','„Czy pęknie / zerwie się / dojedzie” w trakcie ruchu','Bilans energii, nie równowaga sił; zerwanie to warunek na jedną siłę'],
+['t3','Mechanika','Nić się napina → rozkład v','Nić lub pręt nagle się napina','Rozłóż v wzdłuż nici i prostopadle; sprężynę ładuje tylko składowa wzdłuż'],
+['t4','Mechanika','Oderwanie: N = 0','Ciało na krzywej, oderwanie albo przeskok nad przeszkodą','N = 0; porównaj z rzutem po tym torze; krzywizna R = v²/a⊥'],
+['t5','Mechanika','Przyspiesza → momenty wzgl. CM','Ciało przyspiesza, pytanie o naciski kół','Momenty względem CM albo dodaj −ma w CM; o decyzji przesądza N = 0'],
+['t6','Mechanika','g_eff w układzie','Układ przyspieszający: winda, wóz','g_eff = g ± a; zapisz, w jakim układzie liczysz'],
+['t7','Mechanika','Energia → M_eff, K_eff','Symetryczny układ albo siły męczące do sumowania','Energia w jednej zmiennej: ½M_eff·q̇² + ½K_eff·q², ω² = K/M'],
+['t8','Mechanika','1 − cos α ≈ α²/2','Małe drgania, cos α w energii potencjalnej','Rozwiń do drugiego rzędu: 1 − cos α ≈ α²/2'],
+['t9','Mechanika','Więzy toczenia','Toczenie bez poślizgu, nici na bloczkach','Δśrodek − Δpodłoże = ±RΔφ (podłoże = nieruchoma nić); długość nici dla całej liny'],
+['t10','Mechanika','Moc tarcia = T·u','Tarcie przy poślizgu, pytanie o moc','P = Σ T·u (u = prędkość poślizgu); stan ustalony: moc = dyssypacja'],
+['t11','Mechanika','Strumień pędu ρQv','Strumień masy wpada albo wypada','Strumień pędu ρQv działa jak siła'],
+['t12','Mechanika','Skalowanie potęgami L','Kopia w skali 1:k','Każda wielkość jako potęga L; zasób dzielony przez koszt'],
+['t13','Drgania','Uśredniaj po okresie','Słabe tłumienie albo parametr zmienia się wolno','⟨E_k⟩ = E/2, ΔE = ⟨P⟩·t; invariant adiabatyczny E/ω'],
+['t14','Ogólne','Odejmij, potem przybliżaj','Mała różnica dwóch bliskich wielkości','Najpierw odejmij dokładnie, potem przybliżaj mnożniki'],
+['t15','Ogólne','Wypisz przybliżenia','„Droga A ≫ droga B” albo inny mały parametr','Wypisz jawnie każde przybliżenie, trzymaj jeden rząd'],
+['t16','Ogólne','Absurd → test zachowania','Wynik absurdalny (∝ 2ⁿ, 2 km, ujemna wartość)','Która zasada zachowania jest złamana? Test graniczny'],
+['t17','EM','Ruch ku rosnącemu C','Siła albo moment w układzie z kondensatorem lub cewką','Bilans z pracą źródła U·dq; ruch w stronę rosnącego C (L)'],
+['t18','EM','P = ε·I','Przewodnik porusza się w polu B, bez tarcia','SEM ze strumienia; moc napędu P = ε·I'],
+['t19','EM','Potencjały węzłowe','Obwód: mało węzłów, dużo gałęzi','Jeden węzeł na 0, prawo węzłów dla reszty'],
+['t20','Fale','Licz grzbiety','Średnia po czasie z częstotliwości odbieranej','Licz grzbiety zamiast całkować'],
+['t21','Fale','Emisja + przelot','Ruchome źródło, chwile odbioru','Dla każdego grzbietu: emisja + czas przelotu; ustal zegar t = 0'],
+['t22','Ciepło','Bilans na każde ciało','Stan ustalony, temperatura równowagowa','Pochłonięte = wyemitowane, osobno dla każdego ciała'],
+['t23','Ciepło','Ogólne k + brzegi','Wiele identycznych warstw lub elementów','Równanie dla ogólnego k + warunki brzegowe; policz n = 1, 2 i zgadnij'],
+['t24','Ciepło','Maks. praca: ΔS = 0','Maksymalna praca między ciałami','Proces odwracalny, ΔS_całk = 0']
+],
+P:[
+['bungee','Bungee'],['nitka','Ciężarek na nitce'],['magnes','Magnes na sprężynie (OF72)'],['w1','W1 paraboloida'],['n4','N4 żabka'],['winda','Półsfera w windzie'],
+['rower','Rower'],['rynna','Walec w rynnie'],['n8','N8 kulki'],['p28','Problem 28'],['bloczek','Bloczek i walec'],['auto','Samochód'],['szklanka','Szklanka'],
+['w3','W3 Michał'],['kt','Sprężyna k(t)'],['lt','Wahadło L(t)'],['obrecz','Obręcz w polu Ziemi'],['speakers','Two speakers'],['particle','Charged particle'],
+['ciepl','Efekt cieplarniany'],['baron','Baron Münchhausen'],['dyski','Silnik z dysków'],['n9','N9 kondensator'],['ramka','Ramka i pręt'],
+['v2','Silnik z ciężarkiem'],['doppler','Doppler po okręgu'],['kulki','Kulki (Problem 20)'],['entropia','Entropia dwóch ciał']
+],
+L:[
+['t1','bungee','lina + mg: równowaga ≠ punkt zatrzymania',0],['t1','magnes','mgA w bilansie dało 2gA i kosmiczny wynik',1],['t1','rynna','minimum energii na dnie rynny',0],['t1','winda','g + a jak nowa grawitacja',0],
+['t2','bungee','zatrzymanie z energii, nie z F = 0',1],['t2','nitka','równowaga sił w chwili zerwania zamiast energii',1],
+['t3','nitka','v pionowe rozłożone na v_r i v⊥',0],
+['t4','w1','paraboloida = tor rzutu, ciało za wolne',0],['t4','n4','R_toru = v²/g ≥ R butelki',0],['t4','winda','2R/3 dla każdego g_eff',0],
+['t5','rower','moment siły bezwładności → transfer nacisku',1],
+['t6','winda','winda z przyspieszeniem a',0],
+['t7','n8','8 kulek → M = 6m, K = 12k',0],['t7','rynna','M_eff = 3/2·m(R−r)²',0],['t7','magnes','E = ½kA² po przesunięciu zera',0],
+['t8','rynna','cos α ≈ 1 dawało zero',1],['t8','p28','cos θ ≈ θ²/2 zamiast 1 − θ²/2',1],
+['t9','bloczek','nić jako podłoże, ε z momentu',0],
+['t10','auto','P = Mω zamiast Σ T·u',1],
+['t11','szklanka','godzina z Bernoullim zamiast ρQv',1],
+['t12','w3','siła ∝ L², praca i bateria ∝ L³',0],
+['t13','kt','E maleje, A rośnie',0],['t13','lt','invariant adiabatyczny',0],['t13','magnes','chwilowa E_k zamiast ⟨E_k⟩ = E/2',1],['t13','obrecz','strata na obrót → dE/dt',0],
+['t14','speakers','przybliżenie przed odjęciem zabiło efekt',1],['t14','magnes','A₁ − A₂ wyrzucone jako małe',1],
+['t15','nitka','dwa przybliżenia z jednego zdania treści',0],['t15','particle','przesunięcie w czasie impulsu tego samego rzędu',1],
+['t16','ciepl','2^(n+1), sam zauważył absurd',0],['t16','baron','h ≈ 2 km nie zatrzymało',1],
+['t17','dyski','„minimum energii” bez pracy źródła',1],['t17','n9','siła przy U = const',0],
+['t18','ramka','kontrola sin ↔ cos',0],['t18','obrecz','P = ε²/R, hamowanie',0],['t18','v2','η = ε/U',0],
+['t19','ramka','Kirchhoff z rozpędu, zły węzeł',1],
+['t20','doppler','całka z dt = dθ/ω zamiast grzbietów',1],
+['t21','doppler','t = 0 to odbiór, nie emisja',1],['t21','speakers','znaki Dopplera od rysunku',0],
+['t22','ciepl','kaskada zamiast bilansu',1],
+['t23','ciepl','Tₖ⁴ to ciąg arytmetyczny',0],['t23','kulki','n(n−1)/2 par',0],
+['t24','entropia','średnia geometryczna √(T_A·T_B)',0]
+]
+};

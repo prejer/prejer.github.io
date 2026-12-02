@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Mapa trików</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool; IDEA a night sky of ideas: tricks are stars, problems orbit them, highlighter colours from the notebook
+   PICTURE full-screen living map of connections; COLOUR deep ink-blue night, highlighter yellow tricks, orange problems, red-pen misses
+   TYPE Kalam for names, Archivo for interface; LAYOUT map fills the screen, slim top bar, side drawer for details, review as an overlay card */
+:root{--bg:#0f1621;--bg2:#162133;--ink:#eef1f5;--mut:#93a1b3;--yel:#ffe45c;--org:#ffb36b;--red:#ff6b5b;--blue:#7fb6ff;--card:#18222f;--line:#2b3a4f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 800px at 30% 20%,var(--bg2),var(--bg));color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(var(--bg) 55%,transparent);pointer-events:none;z-index:2}
+.top>*{pointer-events:auto}
+h1{font:800 clamp(24px,3.2vw,34px)/1 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--yel)}
+.stat{color:var(--mut);font-size:14px}
+.sp{flex:1}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px Archivo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.cta{background:var(--yel);color:#1a1a1a;border-color:var(--yel);font-weight:700}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.drawer{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:120px;width:340px;max-height:calc(100% - 140px);overflow:auto;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:18px;z-index:2}
+.drawer h2{font:700 24px/1.2 Kalam,cursive;margin:0 0 4px}
+.drawer .meta{color:var(--mut);font-size:13px;margin-bottom:10px}
+.drawer p{margin:0 0 8px;font-size:15px}
+.drawer ul{list-style:none;margin:10px 0 0;padding:0}
+.drawer li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut);cursor:pointer}
+.drawer li b{display:block;font:700 17px/1.3 Kalam,cursive;color:var(--ink)}
+.drawer li.miss b{color:var(--red)}
+.y{color:var(--yel)}.o{color:var(--org)}
+.legend{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);z-index:2;background:color-mix(in srgb,var(--bg) 80%,transparent);padding:8px 12px;border-radius:10px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.dot{width:12px;height:12px;border-radius:50%}
+.ln{width:22px;border-top:2px solid var(--blue)}.lm{width:22px;border-top:2px dashed var(--red)}
+.review{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,12,18,.72);z-index:5;padding:16px}
+.rc{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.rc .lab{color:var(--mut);font-size:13px}
+.rc .sig{font:700 clamp(22px,3vw,28px)/1.3 Kalam,cursive;margin:6px 0 18px}
+.rc .ans{border-top:1px dashed var(--line);padding-top:14px;margin-bottom:14px}
+.rc .ans .t{font:700 22px/1.3 Kalam,cursive;color:var(--yel);margin-bottom:10px}
+.rc .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink)}
+.chip.miss{border-color:var(--red);color:var(--red)}
+.rc .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.rc .cnt{color:var(--mut);font-size:13px}
+.node text{font-family:Kalam,cursive;paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+@media(max-width:700px){.drawer{left:12px;right:12px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-height:42%}.drawer.idle{display:none}.legend{display:none}.stat{display:none}.filters{flex-wrap:nowrap;overflow-x:auto;width:100%;order:3;scrollbar-width:none}.filters button{flex:none}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<svg id="map" aria-label="Mapa połączeń zadań i trików"></svg>
+<header class="top">
+  <h1>Mapa <span>trików</span></h1>
+  <span class="stat" id="stat"></span>
+  <span class="sp"></span>
+  <div class="filters" id="filters" role="group" aria-label="Dział"></div>
+  <button class="cta" id="openReview">Powtórka</button>
+</header>
+<aside class="drawer" id="drawer" aria-live="polite"></aside>
+<div class="legend"><span><i class="dot" style="background:var(--yel)"></i>trik</span><span><i class="dot" style="background:var(--org)"></i>zadanie</span><span><i class="ln"></i>zadziałało</span><span><i class="lm"></i>był w zeszycie, nie skojarzyłem</span></div>
+<div class="review" id="review" hidden>
+  <div class="rc" role="dialog" aria-label="Powtórka">
+    <div class="row"><span class="lab">W treści widzisz…</span><span class="cnt" id="rCnt"></span></div>
+    <div class="sig" id="rSig"></div>
+    <div class="ans" id="rAns" hidden><div class="t" id="rTrik"></div><div class="chips" id="rChips"></div></div>
+    <div class="row">
+      <button id="rClose">Zamknij</button>
+      <span style="display:flex;gap:8px"><button id="rShow" class="cta">Pokaż trik</button><button id="rNext">Następny</button></span>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js?v=20261202a"></script>
+<script src="app.js?v=20261202a"></script>
+</body>
+</html>
