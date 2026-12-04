@@ -2,7 +2,7 @@
 // T: [id, dział, krótka nazwa, sygnał w treści, trik]
 // P: [id, nazwa zadania, źródło]
 // L: [trik, zadanie, jak się przebrał, nieskojarzony? 1/0]
-window.MAPA={updated:'2026-12-02',
+window.MAPA={updated:'2026-12-04',
 T:[
 ['t1','Mechanika','Stała siła → przesuń zero','Na oscylator działa STAŁA siła (mg, stałe pole); wychylenia od równowagi','Stała siła tylko przesuwa środek drgań; licz od równowagi, mg znika z bilansu'],
 ['t2','Mechanika','Czy dojedzie → energia','„Czy pęknie / zerwie się / dojedzie” w trakcie ruchu','Bilans energii, nie równowaga sił; zerwanie to warunek na jedną siłę'],
@@ -27,14 +27,17 @@ T:[
 ['t21','Fale','Emisja + przelot','Ruchome źródło, chwile odbioru','Dla każdego grzbietu: emisja + czas przelotu; ustal zegar t = 0'],
 ['t22','Ciepło','Bilans na każde ciało','Stan ustalony, temperatura równowagowa','Pochłonięte = wyemitowane, osobno dla każdego ciała'],
 ['t23','Ciepło','Ogólne k + brzegi','Wiele identycznych warstw lub elementów','Równanie dla ogólnego k + warunki brzegowe; policz n = 1, 2 i zgadnij'],
-['t24','Ciepło','Maks. praca: ΔS = 0','Maksymalna praca między ciałami','Proces odwracalny, ΔS_całk = 0']
+['t24','Ciepło','Maks. praca: ΔS = 0','Maksymalna praca między ciałami','Proces odwracalny, ΔS_całk = 0'],
+['t25','Ogólne','Współczynnik efektywny: co wspólne?','Mieszanina, warstwy, połączenie; trzeba „jednego” K, R, λ, C','Na granicy: co wspólne (nic się nie gromadzi / styk w równowadze), a co się sumuje (geometria, zachowanie)'],
+['t26','Fale','Warunek brzegowy wszędzie','Fala stojąca w naczyniu, kilka ścian o różnych warunkach','Warunek obowiązuje na całej powierzchni i dla każdego modu; sprawdź każdą ścianę']
 ],
 P:[
 ['bungee','Bungee'],['nitka','Ciężarek na nitce'],['magnes','Magnes na sprężynie (OF72)'],['w1','W1 paraboloida'],['n4','N4 żabka'],['winda','Półsfera w windzie'],
 ['rower','Rower'],['rynna','Walec w rynnie'],['n8','N8 kulki'],['p28','Problem 28'],['bloczek','Bloczek i walec'],['auto','Samochód'],['szklanka','Szklanka'],
 ['w3','W3 Michał'],['kt','Sprężyna k(t)'],['lt','Wahadło L(t)'],['obrecz','Obręcz w polu Ziemi'],['speakers','Two speakers'],['particle','Charged particle'],
 ['ciepl','Efekt cieplarniany'],['baron','Baron Münchhausen'],['dyski','Silnik z dysków'],['n9','N9 kondensator'],['ramka','Ramka i pręt'],
-['v2','Silnik z ciężarkiem'],['doppler','Doppler po okręgu'],['kulki','Kulki (Problem 20)'],['entropia','Entropia dwóch ciał']
+['v2','Silnik z ciężarkiem'],['doppler','Doppler po okręgu'],['kulki','Kulki (Problem 20)'],['entropia','Entropia dwóch ciał'],
+['czekolada','Gorąca czekolada (OF68)']
 ],
 L:[
 ['t1','bungee','lina + mg: równowaga ≠ punkt zatrzymania',0],['t1','magnes','mgA w bilansie dało 2gA i kosmiczny wynik',1],['t1','rynna','minimum energii na dnie rynny',0],['t1','winda','g + a jak nowa grawitacja',0],
@@ -60,6 +63,7 @@ L:[
 ['t21','doppler','t = 0 to odbiór, nie emisja',1],['t21','speakers','znaki Dopplera od rysunku',0],
 ['t22','ciepl','kaskada zamiast bilansu',1],
 ['t23','ciepl','Tₖ⁴ to ciąg arytmetyczny',0],['t23','kulki','n(n−1)/2 par',0],
-['t24','entropia','średnia geometryczna √(T_A·T_B)',0]
+['t24','entropia','średnia geometryczna √(T_A·T_B)',0],
+['t25','czekolada','sumował ciśnienia zamiast zmian objętości',1],['t16','czekolada','K_eff > K_c: mieszanina sztywniejsza od cieczy',1],['t26','czekolada','min(f_a,f_b,f_h): mody poziome łamią węzeł na powierzchni',1]
 ]
 };
