@@ -2,7 +2,7 @@
 // T: [id, dział, krótka nazwa, sygnał w treści, trik]
 // P: [id, nazwa zadania, źródło]
 // L: [trik, zadanie, jak się przebrał, nieskojarzony? 1/0]
-window.MAPA={updated:'2026-12-04',
+window.MAPA={updated:'2026-12-05',
 T:[
 ['t1','Mechanika','Stała siła → przesuń zero','Na oscylator działa STAŁA siła (mg, stałe pole); wychylenia od równowagi','Stała siła tylko przesuwa środek drgań; licz od równowagi, mg znika z bilansu'],
 ['t2','Mechanika','Czy dojedzie → energia','„Czy pęknie / zerwie się / dojedzie” w trakcie ruchu','Bilans energii, nie równowaga sił; zerwanie to warunek na jedną siłę'],
@@ -29,7 +29,8 @@ T:[
 ['t23','Ciepło','Ogólne k + brzegi','Wiele identycznych warstw lub elementów','Równanie dla ogólnego k + warunki brzegowe; policz n = 1, 2 i zgadnij'],
 ['t24','Ciepło','Maks. praca: ΔS = 0','Maksymalna praca między ciałami','Proces odwracalny, ΔS_całk = 0'],
 ['t25','Ogólne','Współczynnik efektywny: co wspólne?','Mieszanina, warstwy, połączenie; trzeba „jednego” K, R, λ, C','Na granicy: co wspólne (nic się nie gromadzi / styk w równowadze), a co się sumuje (geometria, zachowanie)'],
-['t26','Fale','Warunek brzegowy wszędzie','Fala stojąca w naczyniu, kilka ścian o różnych warunkach','Warunek obowiązuje na całej powierzchni i dla każdego modu; sprawdź każdą ścianę']
+['t26','Fale','Warunek brzegowy wszędzie','Fala stojąca w naczyniu, kilka ścian o różnych warunkach','Warunek obowiązuje na całej powierzchni i dla każdego modu; sprawdź każdą ścianę'],
+['t27','Mechanika','Płaszczyzna prędkości','Ograniczona siła (|F| ≤ fmg), cel: zmienić wektor v jak najszybciej; tor nieznany','Rysuj ruch końca wektora v w płaszczyźnie (vx, vy): |dv/dt| ≤ a_max, najkrócej po prostej; moc = m a·v (rzut v na a)']
 ],
 P:[
 ['bungee','Bungee'],['nitka','Ciężarek na nitce'],['magnes','Magnes na sprężynie (OF72)'],['w1','W1 paraboloida'],['n4','N4 żabka'],['winda','Półsfera w windzie'],
@@ -37,7 +38,8 @@ P:[
 ['w3','W3 Michał'],['kt','Sprężyna k(t)'],['lt','Wahadło L(t)'],['obrecz','Obręcz w polu Ziemi'],['speakers','Two speakers'],['particle','Charged particle'],
 ['ciepl','Efekt cieplarniany'],['baron','Baron Münchhausen'],['dyski','Silnik z dysków'],['n9','N9 kondensator'],['ramka','Ramka i pręt'],
 ['v2','Silnik z ciężarkiem'],['doppler','Doppler po okręgu'],['kulki','Kulki (Problem 20)'],['entropia','Entropia dwóch ciał'],
-['czekolada','Gorąca czekolada (OF68)']
+['czekolada','Gorąca czekolada (OF68)'],
+['zakret','Zakręt rajdowy (OF68)']
 ],
 L:[
 ['t1','bungee','lina + mg: równowaga ≠ punkt zatrzymania',0],['t1','magnes','mgA w bilansie dało 2gA i kosmiczny wynik',1],['t1','rynna','minimum energii na dnie rynny',0],['t1','winda','g + a jak nowa grawitacja',0],
@@ -64,6 +66,7 @@ L:[
 ['t22','ciepl','kaskada zamiast bilansu',1],
 ['t23','ciepl','Tₖ⁴ to ciąg arytmetyczny',0],['t23','kulki','n(n−1)/2 par',0],
 ['t24','entropia','średnia geometryczna √(T_A·T_B)',0],
-['t25','czekolada','sumował ciśnienia zamiast zmian objętości',1],['t16','czekolada','K_eff > K_c: mieszanina sztywniejsza od cieczy',1],['t26','czekolada','min(f_a,f_b,f_h): mody poziome łamią węzeł na powierzchni',1]
+['t25','czekolada','sumował ciśnienia zamiast zmian objętości',1],['t16','czekolada','K_eff > K_c: mieszanina sztywniejsza od cieczy',1],['t26','czekolada','min(f_a,f_b,f_h): mody poziome łamią węzeł na powierzchni',1],
+['t27','zakret','założony łuk okręgu i rozkład na styczną/normalną zamiast płaszczyzny prędkości',1],['t27','particle','impulsy jako skoki wektora p w płaszczyźnie pędu',0],['t10','zakret','P = m a·|v| zamiast iloczynu skalarnego',1]
 ]
 };
